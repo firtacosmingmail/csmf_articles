@@ -1,3 +1,4 @@
 <resources>
     <string name="app_name">Csmf Articles</string>
+    <string name="fragment_text">Hosted by LifecycleLoggingFragment</string>
 </resources>
