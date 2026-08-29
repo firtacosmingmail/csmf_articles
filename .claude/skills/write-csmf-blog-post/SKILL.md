@@ -48,15 +48,16 @@ starting a new one — Cosmin may want to extend an existing draft instead.
 **Starting from a Linear ticket:** (needs `mcp__Linear__get_issue` /
 `save_issue` — load them first if they're deferred). Cosmin may point you
 at a ticket instead of describing the post directly — typically a
-sub-issue of **FLE-78** ("Articles to write for csmf.ro" in the FlexySpot
-workspace), filed by the separate `describe-csmf-article` skill. Each such
-sub-issue is a structured brief: possible title, description, topic,
-sections (outline), purpose, questions the article should answer, code to
-exemplify, and image positions/descriptions. `get_issue` it and use that
-brief as your scope instead of re-deriving one from scratch — it's the
-point of that skill that this decision-making already happened once. If a
-field is missing, thin, or contradicts something else in the ticket, ask
-Cosmin rather than inventing the gap yourself.
+sub-issue of **FLE-78**
+("Articles to write for csmf.ro" in the FlexySpot workspace), filed by the
+separate `describe-csmf-article` skill. Each such sub-issue is a structured
+brief: possible title, description, topic, sections (outline), purpose,
+questions the article should answer, code to exemplify, and image
+positions/descriptions. `get_issue` it and use that brief as your scope
+instead of re-deriving one from scratch — it's the point of that skill
+that this decision-making already happened once. If a field is missing,
+thin, or contradicts something else in the ticket, ask Cosmin rather than
+inventing the gap yourself.
 
 Once the article is written and the post exists on csmf.ro **as a draft**
 (after step 7), move that Linear ticket to the **"In Review"** status
