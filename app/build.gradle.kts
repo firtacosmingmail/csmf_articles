@@ -53,10 +53,10 @@ dependencies {
     debugImplementation(libs.androidx.compose.ui.tooling)
 }
 
-// Reads figma-tokens.json (as exported by a Figma tokens plugin) and writes it
-// out as plain Kotlin objects. Re-run with `./gradlew generateDesignTokens`
-// whenever the token file changes; assembleDebug depends on it so it never
-// goes stale silently.
+// Reads figma-tokens.json (in the W3C DTCG design tokens format a Figma
+// tokens plugin exports) and writes it out as plain Kotlin objects. Re-run
+// with `./gradlew generateDesignTokens` whenever the token file changes;
+// assembleDebug depends on it so it never goes stale silently.
 tasks.register("generateDesignTokens") {
     val tokensFile = rootProject.file("figma-tokens.json")
     val outputFile = file("src/main/java/ro/csmf/blog/tokens/Tokens.kt")
@@ -70,6 +70,8 @@ tasks.register("generateDesignTokens") {
         val colors = tokens["color"] as Map<String, Map<String, String>>
         val spacing = tokens["spacing"] as Map<String, Map<String, String>>
         val typography = tokens["typography"] as Map<String, Map<String, Any>>
+
+        fun px(dimension: String) = dimension.removeSuffix("px")
 
         fun fontWeightFor(name: String) = when (name) {
             "Bold" -> "FontWeight.Bold"
@@ -91,23 +93,23 @@ tasks.register("generateDesignTokens") {
             appendLine()
             appendLine("object DesignColors {")
             colors.forEach { (name, token) ->
-                val hex = token.getValue("value").removePrefix("#")
+                val hex = token.getValue("\$value").removePrefix("#")
                 appendLine("    val $name = Color(0xFF$hex)")
             }
             appendLine("}")
             appendLine()
             appendLine("object DesignSpacing {")
             spacing.forEach { (name, token) ->
-                appendLine("    val $name = ${token.getValue("value")}.dp")
+                appendLine("    val $name = ${px(token.getValue("\$value"))}.dp")
             }
             appendLine("}")
             appendLine()
             appendLine("object DesignTypography {")
             typography.forEach { (name, token) ->
                 @Suppress("UNCHECKED_CAST")
-                val value = token.getValue("value") as Map<String, String>
+                val value = token.getValue("\$value") as Map<String, String>
                 val weight = fontWeightFor(value.getValue("fontWeight"))
-                val size = value.getValue("fontSize")
+                val size = px(value.getValue("fontSize"))
                 appendLine("    val $name = TextStyle(fontWeight = $weight, fontSize = $size.sp)")
             }
             appendLine("}")
