@@ -1,3 +1,5 @@
 <resources>
     <string name="app_name">Csmf Articles</string>
+    <string name="xml_side_title">XML</string>
+    <string name="add_item">Add item</string>
 </resources>
