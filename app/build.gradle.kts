@@ -52,3 +52,72 @@ dependencies {
     debugImplementation(libs.androidx.compose.ui.test.manifest)
     debugImplementation(libs.androidx.compose.ui.tooling)
 }
+
+// Reads figma-tokens.json (as exported by a Figma tokens plugin) and writes it
+// out as plain Kotlin objects. Re-run with `./gradlew generateDesignTokens`
+// whenever the token file changes; assembleDebug depends on it so it never
+// goes stale silently.
+tasks.register("generateDesignTokens") {
+    val tokensFile = rootProject.file("figma-tokens.json")
+    val outputFile = file("src/main/java/ro/csmf/blog/tokens/Tokens.kt")
+
+    inputs.file(tokensFile)
+    outputs.file(outputFile)
+
+    doLast {
+        @Suppress("UNCHECKED_CAST")
+        val tokens = groovy.json.JsonSlurper().parse(tokensFile) as Map<String, Any>
+        val colors = tokens["color"] as Map<String, Map<String, String>>
+        val spacing = tokens["spacing"] as Map<String, Map<String, String>>
+        val typography = tokens["typography"] as Map<String, Map<String, Any>>
+
+        fun fontWeightFor(name: String) = when (name) {
+            "Bold" -> "FontWeight.Bold"
+            "SemiBold" -> "FontWeight.SemiBold"
+            else -> "FontWeight.Normal"
+        }
+
+        val source = buildString {
+            appendLine("package ro.csmf.blog.tokens")
+            appendLine()
+            appendLine("// GENERATED FILE — do not edit by hand.")
+            appendLine("// Run ./gradlew generateDesignTokens after changing figma-tokens.json.")
+            appendLine()
+            appendLine("import androidx.compose.ui.graphics.Color")
+            appendLine("import androidx.compose.ui.text.TextStyle")
+            appendLine("import androidx.compose.ui.text.font.FontWeight")
+            appendLine("import androidx.compose.ui.unit.dp")
+            appendLine("import androidx.compose.ui.unit.sp")
+            appendLine()
+            appendLine("object DesignColors {")
+            colors.forEach { (name, token) ->
+                val hex = token.getValue("value").removePrefix("#")
+                appendLine("    val $name = Color(0xFF$hex)")
+            }
+            appendLine("}")
+            appendLine()
+            appendLine("object DesignSpacing {")
+            spacing.forEach { (name, token) ->
+                appendLine("    val $name = ${token.getValue("value")}.dp")
+            }
+            appendLine("}")
+            appendLine()
+            appendLine("object DesignTypography {")
+            typography.forEach { (name, token) ->
+                @Suppress("UNCHECKED_CAST")
+                val value = token.getValue("value") as Map<String, String>
+                val weight = fontWeightFor(value.getValue("fontWeight"))
+                val size = value.getValue("fontSize")
+                appendLine("    val $name = TextStyle(fontWeight = $weight, fontSize = $size.sp)")
+            }
+            appendLine("}")
+        }
+
+        outputFile.parentFile.mkdirs()
+        outputFile.writeText(source)
+    }
+}
+
+tasks.named("preBuild") {
+    dependsOn("generateDesignTokens")
+}

@@ -1,0 +1,29 @@
+{
+  "color": {
+    "primary": { "value": "#B8613F", "type": "color" },
+    "onPrimary": { "value": "#FFFFFF", "type": "color" },
+    "background": { "value": "#FDFBF7", "type": "color" },
+    "surface": { "value": "#FFFFFF", "type": "color" },
+    "onSurface": { "value": "#1A1A1A", "type": "color" },
+    "onSurfaceVariant": { "value": "#6B6B6B", "type": "color" }
+  },
+  "spacing": {
+    "small": { "value": "8", "type": "spacing" },
+    "medium": { "value": "16", "type": "spacing" },
+    "large": { "value": "24", "type": "spacing" }
+  },
+  "typography": {
+    "titleLarge": {
+      "value": { "fontFamily": "Nunito", "fontWeight": "Bold", "fontSize": "28" },
+      "type": "typography"
+    },
+    "bodyLarge": {
+      "value": { "fontFamily": "Nunito", "fontWeight": "Regular", "fontSize": "16" },
+      "type": "typography"
+    },
+    "labelSmall": {
+      "value": { "fontFamily": "Nunito", "fontWeight": "SemiBold", "fontSize": "12" },
+      "type": "typography"
+    }
+  }
+}
