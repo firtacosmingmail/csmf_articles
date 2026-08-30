@@ -23,6 +23,22 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <activity
+            android:name=".mvc.MvcCounterActivity"
+            android:exported="false"
+            android:label="@string/pattern_mvc" />
+        <activity
+            android:name=".mvp.MvpCounterActivity"
+            android:exported="false"
+            android:label="@string/pattern_mvp" />
+        <activity
+            android:name=".mvvm.MvvmCounterActivity"
+            android:exported="false"
+            android:label="@string/pattern_mvvm" />
+        <activity
+            android:name=".mvi.MviCounterActivity"
+            android:exported="false"
+            android:label="@string/pattern_mvi" />
     </application>
 
 </manifest>

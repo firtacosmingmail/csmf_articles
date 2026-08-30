@@ -1,3 +1,9 @@
 <resources>
     <string name="app_name">Csmf Articles</string>
+    <string name="main_title">Same counter, four architectures</string>
+    <string name="pattern_mvc">MVC</string>
+    <string name="pattern_mvp">MVP</string>
+    <string name="pattern_mvvm">MVVM</string>
+    <string name="pattern_mvi">MVI</string>
+    <string name="increment">Increment</string>
 </resources>
