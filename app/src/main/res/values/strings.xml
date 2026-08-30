@@ -1,3 +1,12 @@
 <resources>
     <string name="app_name">Csmf Articles</string>
+    <string name="main_title">Three ways to do background work</string>
+    <string name="pattern_old_way">AsyncTask</string>
+    <string name="pattern_coroutine">Coroutine</string>
+    <string name="pattern_foreground_service">Foreground Service</string>
+    <string name="idle">Idle</string>
+    <string name="load_message">Load message</string>
+    <string name="start_foreground_work">Start foreground work</string>
+    <string name="foreground_service_idle">Idle</string>
+    <string name="foreground_service_running">Running in the background…</string>
 </resources>
