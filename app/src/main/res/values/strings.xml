@@ -1,3 +1,12 @@
 <resources>
     <string name="app_name">Csmf Articles</string>
+    <string name="create_post">Create post</string>
+    <string name="update">Update</string>
+    <string name="delete">Delete</string>
+    <string name="loading">Loading…</string>
+    <string name="loaded_count">Loaded %1$d posts</string>
+    <string name="failed">Failed: %1$s</string>
+    <string name="created_post">Created post #%1$d</string>
+    <string name="updated_post">Updated post #%1$d</string>
+    <string name="deleted_post">Deleted post #%1$d</string>
 </resources>
